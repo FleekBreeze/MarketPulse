@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Pulse Trader</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="main-title pixel-box">
+      <h1>MARKET <span class="highlight">PULSE</span></h1>
+      <div class="lang-reset-row">
+        <strong id="label-trader">INVESTIDOR:</strong> <strong id="player-name" class="clickable-name" title="Clique para mudar">Trader</strong>
+        <div class="header-actions">
+            <button id="btn-tutorial" class="pixel-btn">❓ Tutorial</button>
+            <button id="btn-lang" class="pixel-btn">🌐 PT</button>
+            <button id="btn-reset" class="pixel-btn danger">Reiniciar</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="status-bar pixel-box">
+      <div class="status-group">
+        <span id="label-day">DIA:</span> <strong id="current-day">1</strong>
+      </div>
+      <div class="status-group">
+        <span id="label-cash">SALDO:</span> <strong id="player-cash">$0</strong>
+        <span id="debt-status" class="status-debt hidden">(Dívida: $0)</span>
+      </div>
+      <div class="status-group">
+        <span id="label-networth">PATRIMÓNIO:</span> <strong id="player-networth">$0</strong>
+      </div>
+      <div class="status-group job-info">
+        <span id="label-job">CARGO:</span> <strong id="player-job">-</strong>
+        <span id="label-salary">SALÁRIO:</span> <strong id="player-salary" class="price-up">+$0/dia</strong>
+      </div>
+      <button id="btn-next-day" class="pixel-btn primary next-day-btn">Avançar Turno ➔</button>
+    </section>
+
+    <main class="main-layout">
+
+      <section class="panel-left">
+        <div class="pixel-box panel-news">
+            <h2 id="title-news">📰 Market Pulse News</h2>
+            <div id="news-feed" class="news-feed"></div>
+        </div>
+
+        <div class="pixel-box panel-stats">
+            <h2 id="title-stats">📊 Estatísticas & Conquistas</h2>
+            <canvas id="networth-chart" class="pixel-box" width="350" height="90"></canvas>
+            <div id="achievements-container" class="achievements-list"></div>
+        </div>
+      </section>
+
+      <section class="pixel-box panel-market">
+        <h2 id="title-market">📈 Mercado de Ativos</h2>
+        <div class="market-actions-top">
+          <label>Venda a Descoberto:</label>
+          <button id="btn-short-toggle" class="pixel-btn short-inactive">OFF</button>
+        </div>
+        <div id="asset-category-filters" class="asset-category-filters"></div>
+        <div id="market-list" class="market-list"></div>
+      </section>
+
+      <section class="pixel-box panel-tabs">
+        <div class="tab-buttons">
+          <button id="tab-portfolio-btn" class="pixel-btn active-tab" onclick="app.switchTab('portfolio')">💼 Carteira</button>
+          <button id="tab-bank-btn" class="pixel-btn" onclick="app.switchTab('bank')">🏦 Banco</button>
+          <button id="tab-lifestyle-btn" class="pixel-btn" onclick="app.switchTab('lifestyle')">🏠 Estilo</button>
+          <button id="tab-profile-btn" class="pixel-btn" onclick="app.switchTab('profile')">🧑 Perfil</button>
+        </div>
+
+        <div id="tab-portfolio" class="tab-content">
+          <div id="portfolio-list" class="portfolio-list"></div>
+        </div>
+
+        <div id="tab-bank" class="tab-content hidden">
+          <div class="bank-section">
+            <h3 id="label-bank-actions">Ações do Banco</h3>
+            <div class="bank-controls">
+              <input type="number" id="input-loan" value="100" min="1" step="1" class="pixel-input">
+              <button id="btn-loan" class="pixel-btn success">Pedir Empréstimo</button>
+            </div>
+            <p class="bank-rate">Taxa de Juro: <strong style="color:var(--red-color)">10%/turno</strong></p>
+            <div class="bank-info">
+              <span>Dívida Total: <strong id="bank-debt-display">$0</strong></span>
+              <button id="btn-pay-debt" class="pixel-btn danger">Pagar Tudo</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-lifestyle" class="tab-content hidden">
+          <div class="lifestyle-section">
+            <h3 id="label-daily-expenses">Custos de Vida</h3>
+            <p id="lifestyle-expenses-text">Sobrevivência: <strong style="color:var(--red-color)">-$30/turno</strong></p>
+            <hr class="pixel-hr">
+            <h3 id="label-education">Educação</h3>
+            <div id="education-list" class="lifestyle-list"></div>
+            <hr class="pixel-hr">
+            <h3 id="label-luxury">Bens & Passivos</h3>
+            <div id="luxury-list" class="lifestyle-list"></div>
+          </div>
+        </div>
+
+        <div id="tab-profile" class="tab-content hidden">
+          <div id="profile-content" class="profile-section"></div>
+          <hr class="pixel-hr">
+          <div class="seed-section">
+            <h3 id="label-seed-title">Seed de Jogo</h3>
+            <p id="label-seed-hint" class="seed-hint">Copia este código para guardares o teu progresso.</p>
+            <textarea id="seed-output" class="pixel-input seed-textarea" rows="3" readonly></textarea>
+            <button id="btn-copy-seed" class="pixel-btn success seed-btn">📋 Copiar Seed</button>
+
+            <hr class="pixel-hr">
+            <h3 id="label-seed-import-title">Importar Seed</h3>
+            <textarea id="seed-input" class="pixel-input seed-textarea" rows="3" placeholder="Cola aqui o teu código de seed..."></textarea>
+            <button id="btn-import-seed" class="pixel-btn primary seed-btn">📥 Importar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal genérico (avisos, promoções, eventos de vida, prompts) -->
+  <div id="pixel-modal" class="modal-overlay hidden">
+    <div class="pixel-box modal-box">
+      <h2 id="modal-title">Aviso</h2>
+      <p id="modal-message">Mensagem do jogo...</p>
+      <div id="modal-input-container" class="hidden">
+        <input type="text" id="modal-input" maxlength="15" class="pixel-input">
+      </div>
+      <div class="modal-actions">
+        <button id="modal-btn-cancel" class="pixel-btn hidden">Cancelar</button>
+        <button id="modal-btn-ok" class="pixel-btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de boas-vindas (primeira vez) -->
+  <div id="welcome-modal" class="modal-overlay hidden">
+    <div class="pixel-box modal-box">
+      <h2 id="welcome-title">Bem-vindo ao Market Pulse!</h2>
+      <p id="welcome-text">Antes de começares, como te devemos chamar?</p>
+      <div class="modal-input-container">
+        <input type="text" id="welcome-name-input" maxlength="15" class="pixel-input" placeholder="O teu nome ou alcunha">
+      </div>
+      <div class="modal-actions">
+        <button id="welcome-start-btn" class="pixel-btn primary">Começar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de tutorial (multi-passo, reutilizável) -->
+  <div id="tutorial-modal" class="modal-overlay hidden">
+    <div class="pixel-box modal-box tutorial-box">
+      <h2 id="tutorial-step-title">Como jogar</h2>
+      <p id="tutorial-step-text"></p>
+      <div id="tutorial-progress" class="tutorial-progress"></div>
+      <div class="modal-actions tutorial-actions">
+        <button id="tutorial-skip-btn" class="pixel-btn">Saltar tutorial</button>
+        <button id="tutorial-back-btn" class="pixel-btn hidden">Voltar</button>
+        <button id="tutorial-next-btn" class="pixel-btn primary">Seguinte</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/newsEngine.js"></script>
+  <script src="js/marketEngine.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
